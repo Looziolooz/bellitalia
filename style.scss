@@ -1,0 +1,605 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap");
+
+$primary-color: #ecad29;
+$text-color: #ffffffdd;
+
+/* ============================================================
+   BASE / MOBILE-FIRST
+   ============================================================ */
+body {
+  margin: 0;
+  background-color: #1a1a1a;
+  color: $text-color;
+  position: relative;
+  overflow-x: hidden;
+  font-family: "Inter", sans-serif;
+}
+
+// Carousel lives in a full-screen hero; everything inside is clipped to it
+// so the page can scroll on to the travel diary below.
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #1a1a1a;
+}
+
+.card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background-position: center;
+  background-size: cover;
+  box-shadow: 6px 6px 10px 2px rgba(0, 0, 0, 0.6);
+}
+
+.card-content {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: $text-color;
+  padding-left: 16px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+.content-place {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.content-title-1,
+.content-title-2 {
+  font-weight: 600;
+  font-size: 20px;
+  font-family: "Oswald", sans-serif;
+}
+
+.content-start {
+  width: 30px;
+  height: 5px;
+  border-radius: 99px;
+  background-color: $text-color;
+}
+
+// Dark scrim for legibility of the white text on the left.
+// Above the active hero card (z 20), below the details (z 22) and the
+// right-hand preview cards (z 30+), so only the hero darkens behind text.
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 21;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.9) 0%,
+      rgba(0, 0, 0, 0.58) 30%,
+      rgba(0, 0, 0, 0.14) 55%,
+      rgba(0, 0, 0, 0) 72%
+    ),
+    linear-gradient(to top, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0) 28%);
+}
+
+.details {
+  z-index: 22;
+  position: absolute;
+  top: 92px;
+  left: 24px;
+
+  .place-box {
+    height: 46px;
+    overflow: hidden;
+    .text {
+      padding-top: 16px;
+      font-size: clamp(15px, 4.5vw, 20px);
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.55);
+      &:before {
+        top: 0;
+        left: 0;
+        position: absolute;
+        content: "";
+        width: 30px;
+        height: 4px;
+        border-radius: 99px;
+        background-color: white;
+      }
+    }
+  }
+
+  .title-1,
+  .title-2 {
+    font-weight: 600;
+    font-size: clamp(38px, 12.5vw, 72px);
+    line-height: 1;
+    font-family: "Oswald", sans-serif;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.55);
+  }
+  .title-box-1,
+  .title-box-2 {
+    margin-top: 2px;
+    height: clamp(46px, 14vw, 100px);
+    overflow: hidden;
+  }
+  > .desc {
+    margin-top: 12px;
+    width: min(460px, calc(100vw - 48px));
+    font-size: clamp(13.5px, 3.6vw, 16px);
+    line-height: 1.5;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.5);
+  }
+  > .cta {
+    width: auto;
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    > .bookmark {
+      border: none;
+      background-color: $primary-color;
+      width: 36px;
+      height: 36px;
+      border-radius: 99px;
+      color: white;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+    > .discover {
+      border: 1px solid #ffffff;
+      background-color: rgba(0, 0, 0, 0.25);
+      height: 36px;
+      border-radius: 99px;
+      color: #ffffff;
+      padding: 4px 24px;
+      font-size: 12px;
+      margin-left: 16px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+  }
+}
+
+nav {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  font-weight: 500;
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+  .svg-container {
+    width: 20px;
+    height: 20px;
+  }
+
+  > div {
+    display: inline-flex;
+    align-items: center;
+    text-transform: uppercase;
+    font-size: 14px;
+    &:first-child {
+      gap: 10px;
+    }
+    &:last-child {
+      gap: 16px;
+      // Hide the text menu links on small screens, keep the icons
+      > div:not(.svg-container) {
+        display: none;
+      }
+      > .active {
+        position: relative;
+        &:after {
+          bottom: -8px;
+          left: 0;
+          right: 0;
+          position: absolute;
+          content: "";
+          height: 3px;
+          border-radius: 99px;
+          background-color: $primary-color;
+        }
+      }
+    }
+  }
+}
+
+.indicator {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 5px;
+  z-index: 60;
+  background-color: $primary-color;
+}
+
+.pagination {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  display: inline-flex;
+  align-items: center;
+
+  > .arrow {
+    z-index: 60;
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    border: 2px solid #ffffff55;
+    display: none; // hidden on mobile, shown from 640px up
+    place-items: center;
+    &:nth-child(2) {
+      margin-left: 20px;
+    }
+    svg {
+      width: 24px;
+      height: 24px;
+      stroke-width: 2;
+      color: #ffffff99;
+    }
+  }
+
+  .progress-sub-container {
+    margin-left: 0;
+    z-index: 60;
+    width: clamp(140px, 46vw, 500px);
+    height: 50px;
+    display: flex;
+    align-items: center;
+    .progress-sub-background {
+      width: 100%;
+      height: 3px;
+      background-color: #ffffff33;
+      .progress-sub-foreground {
+        height: 3px;
+        background-color: $primary-color;
+      }
+    }
+  }
+
+  .slide-numbers {
+    width: 50px;
+    height: 50px;
+    overflow: hidden;
+    z-index: 60;
+    position: relative;
+    margin-left: 12px;
+
+    .item {
+      width: 50px;
+      height: 50px;
+      position: absolute;
+      color: white;
+      top: 0;
+      left: 0;
+      display: grid;
+      place-items: center;
+      font-size: 32px;
+      font-weight: bold;
+    }
+  }
+}
+
+.cover {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #fff;
+  z-index: 100;
+}
+
+/* ============================================================
+   TABLET  (>= 640px)
+   ============================================================ */
+@media (min-width: 640px) {
+  .scrim {
+    background:
+      linear-gradient(
+        105deg,
+        rgba(0, 0, 0, 0.93) 0%,
+        rgba(0, 0, 0, 0.76) 26%,
+        rgba(0, 0, 0, 0.44) 48%,
+        rgba(0, 0, 0, 0.12) 67%,
+        rgba(0, 0, 0, 0) 81%
+      ),
+      linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 26%);
+  }
+
+  .details {
+    top: 170px;
+    left: 40px;
+    > .desc {
+      margin-top: 16px;
+      width: min(500px, calc(100vw - 80px));
+    }
+    > .cta {
+      margin-top: 24px;
+    }
+  }
+
+  .pagination {
+    > .arrow {
+      display: grid;
+    }
+    .progress-sub-container {
+      margin-left: 24px;
+    }
+  }
+}
+
+/* ============================================================
+   DESKTOP  (>= 1024px)
+   ============================================================ */
+@media (min-width: 1024px) {
+  .details {
+    top: 240px;
+    left: 60px;
+    > .desc {
+      width: 500px;
+    }
+    > .cta {
+      width: 500px;
+      > .discover {
+        background-color: transparent;
+      }
+    }
+  }
+
+  .pagination > .arrow {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* Show the full nav menu once there is room (>= 768px) */
+@media (min-width: 768px) {
+  nav {
+    padding: 20px 36px;
+    > div:last-child {
+      gap: 24px;
+      > div:not(.svg-container) {
+        display: inline-flex;
+      }
+    }
+  }
+}
+
+/* ============================================================
+   TRAVEL DIARY — Polaroid scroll stack (Phase 2)
+   ============================================================ */
+.travel {
+  position: relative;
+  background-color: #141414;
+  color: #fff;
+}
+
+.travel-intro,
+.travel-outro {
+  min-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 120px 24px 70px;
+}
+
+.travel-kicker {
+  color: $primary-color;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+
+.travel-title {
+  font-family: "Oswald", sans-serif;
+  font-weight: 600;
+  font-size: clamp(34px, 8.5vw, 88px);
+  line-height: 1;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.travel-sub {
+  max-width: 520px;
+  margin: 18px auto 0;
+  color: #ffffffaa;
+  font-size: clamp(14px, 3.6vw, 17px);
+  line-height: 1.55;
+}
+
+.scroll-hint {
+  margin-top: 40px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ffffff77;
+  animation: bob 1.8s ease-in-out infinite;
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+.travel-cta {
+  margin-top: 28px;
+  border: none;
+  background-color: $primary-color;
+  color: #1a1a1a;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 14px 30px;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -8px rgba(236, 173, 41, 0.6);
+  }
+}
+
+// Pinned stage where the polaroids stack
+.cards-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+#polaroids {
+  position: absolute;
+  inset: 0;
+}
+
+.polaroid {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(232px, 66vw, 330px);
+  background-color: #fdfdf8;
+  padding: 14px 14px 0;
+  border-radius: 2px;
+  box-shadow: 0 32px 55px -14px rgba(0, 0, 0, 0.65),
+    0 10px 20px rgba(0, 0, 0, 0.4);
+  will-change: transform;
+
+  .polaroid-img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background-size: cover;
+    background-position: center;
+    background-color: #e7e3d8;
+  }
+  .polaroid-cap {
+    font-family: "Caveat", cursive;
+    font-weight: 600;
+    font-size: clamp(21px, 5.5vw, 27px);
+    color: #2a2a2a;
+    text-align: center;
+    padding: 8px 6px 16px;
+    line-height: 1.05;
+  }
+}
+
+/* ============================================================
+   TYPICAL ITALY — grid that zooms out on scroll
+   ============================================================ */
+.bim {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #111;
+}
+.bim-sticky {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bim-viewport {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.4vw, 18px);
+  transform-origin: center center;
+  will-change: transform;
+}
+.bim-row {
+  display: flex;
+  gap: clamp(8px, 1.4vw, 18px);
+  justify-content: center;
+  will-change: transform;
+}
+.bim-card {
+  position: relative;
+  width: clamp(104px, 16vw, 230px);
+  height: clamp(150px, 23vh, 290px);
+  overflow: hidden;
+  border-radius: 6px;
+  flex: 0 0 auto;
+  background-color: #222;
+
+  &.bim-card-landscape {
+    width: clamp(150px, 23vw, 330px);
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.bim-info {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.6) 0%,
+    rgba(0, 0, 0, 0.28) 48%,
+    rgba(0, 0, 0, 0) 74%
+  );
+}
+.bim-title {
+  font-family: "Oswald", sans-serif;
+  font-weight: 600;
+  font-size: clamp(40px, 10vw, 110px);
+  line-height: 0.95;
+  margin: 10px 0 0;
+  text-transform: uppercase;
+  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.6);
+}
+.bim-cta {
+  pointer-events: auto;
+  margin-top: 26px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 13px;
+  font-weight: 600;
+
+  .bim-cta-bar {
+    width: 0%;
+    height: 2px;
+    background-color: $primary-color;
+    transition: width 0.3s ease;
+  }
+  &:hover .bim-cta-bar {
+    width: 100%;
+  }
+}
